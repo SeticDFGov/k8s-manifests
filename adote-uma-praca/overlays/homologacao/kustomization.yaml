@@ -12,7 +12,7 @@ images:
     newTag: sha-8d588bc
   - name: adote-api
     newName: ghcr.io/seticdfgov/adote-uma-praca-api
-    newTag: sha-c55df31
+    newTag: sha-2e9dda1
 
 configMapGenerator:
   - name: adote-front-ambiente
@@ -25,6 +25,10 @@ configMapGenerator:
       - DB_SCHEMA=adote_hml
       - URL_PUBLICA=https://hml-adoteumapraca.df.gov.br
       - GOVBR_EMISSOR=https://sso.staging.acesso.gov.br
+      # Contas de teste do staging do gov.br nascem bronze. Voltar para prata/ouro
+      # (ou remover) para testar as regras reais antes de produção.
+      - GOVBR_NIVEL_MINIMO_CIDADAO=bronze
+      - GOVBR_NIVEL_MINIMO_SERVIDOR=bronze
       # endereço do SEI de homologação/produção: confirmar com a gestão do SEI-GDF
       - SEI_WSDL=https://sei.df.gov.br/sei/controlador_ws.php?servico=sei
 
