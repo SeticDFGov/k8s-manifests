@@ -20,7 +20,7 @@ spec:
         - name: ghcr-seticdfgov
       containers:
         - name: meu-front-container
-          image: ghcr.io/seticdfgov/gede-front:6edbbe2
+          image: ghcr.io/seticdfgov/gede-front:b3071e3
           imagePullPolicy: Always
           ports:
             - containerPort: 4200
