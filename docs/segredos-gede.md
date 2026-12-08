@@ -22,5 +22,16 @@ O endereço (`Decisoes__Ia__UrlBase`) está no `backend/deployment.yaml`; o mode
 `appsettings.json` da API (`deepseek-flash`). Sem endereço ou sem chave, a leitura pela IA
 fica desligada e o resto do módulo funciona.
 
-A VM precisa de saída para `api.deepseek.com:443`. O endereço fica atrás da CloudFront,
-então a liberação no firewall da infra é por nome, não por IP.
+A VM não alcança `api.deepseek.com` direto, então a chamada passa por uma VPS na Hostinger
+(`http://147.79.82.87/`), que responde em `/chat/completions` no formato da OpenAI. A VM
+precisa de saída para `147.79.82.87:80`. A chave do Secret é a que a VPS espera.
+
+Teste da saída, na VM (`000` ou timeout = bloqueado; outro código = chegou na VPS):
+
+```bash
+curl -sS -m 10 -o /dev/null -w "%{http_code}\n" -X POST http://147.79.82.87/chat/completions \
+  -H 'Content-Type: application/json' -d '{}'
+```
+
+Pendente: o tráfego vai em HTTP pela internet (chave e texto dos PDFs sem TLS). Colocar
+HTTPS na VPS (domínio + Let's Encrypt) e trocar o endereço para `https://`.

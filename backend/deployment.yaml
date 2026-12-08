@@ -44,9 +44,10 @@ spec:
             # Módulo Decisões: leitura dos PDFs pela IA (API no formato da OpenAI).
             # A chave fica no Secret gede-decisoes-ia, criado à mão (ver docs/segredos-gede.md).
             # optional: sem o Secret a API sobe com a leitura pela IA desligada.
-            # A VM precisa de saída liberada para api.deepseek.com:443 no firewall da infra.
+            # A API da DeepSeek não é alcançada direto da VM; a chamada passa por uma VPS na
+            # Hostinger (formato da OpenAI). A VM precisa de saída liberada para 147.79.82.87:80.
             - name: Decisoes__Ia__UrlBase
-              value: https://api.deepseek.com/
+              value: http://147.79.82.87/
             - name: Decisoes__Ia__Chave
               valueFrom:
                 secretKeyRef:
