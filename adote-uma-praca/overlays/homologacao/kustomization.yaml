@@ -3,7 +3,6 @@ kind: Kustomization
 namespace: adote-hml
 resources:
   - ../../base
-
 # As tags são gravadas pelos workflows dos repositórios adote-uma-praca-front e
 # adote-uma-praca-api (homologação: a cada merge no main; produção: a cada release).
 images:
@@ -13,7 +12,6 @@ images:
   - name: adote-api
     newName: ghcr.io/seticdfgov/adote-uma-praca-api
     newTag: sha-ef42687
-
 configMapGenerator:
   - name: adote-front-ambiente
     files:
@@ -31,9 +29,8 @@ configMapGenerator:
       - GOVBR_NIVEL_MINIMO_SERVIDOR=bronze
       # endereço do SEI de homologação/produção: confirmar com a gestão do SEI-GDF
       - SEI_WSDL=https://sei.df.gov.br/sei/controlador_ws.php?servico=sei
-
 patches:
-  - target: { kind: Ingress, name: adote-uma-praca }
+  - target: {kind: Ingress, name: adote-uma-praca}
     patch: |-
       - op: replace
         path: /spec/rules/0/host
