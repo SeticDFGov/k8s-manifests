@@ -20,7 +20,7 @@ spec:
         - name: ghcr-seticdfgov
       containers:
         - name: meu-backend-container
-          image: ghcr.io/seticdfgov/gede-api:be55f2d
+          image: ghcr.io/seticdfgov/gede-api:a74c972
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
