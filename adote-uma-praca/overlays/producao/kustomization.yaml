@@ -10,7 +10,7 @@ resources:
 images:
   - name: adote-front
     newName: ghcr.io/seticdfgov/adote-uma-praca-front
-    newTag: v1.0.0
+    newTag: v1.1.0
   - name: adote-api
     newName: ghcr.io/seticdfgov/adote-uma-praca-api
     newTag: v1.1.0
