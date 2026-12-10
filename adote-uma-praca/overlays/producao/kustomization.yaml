@@ -13,7 +13,7 @@ images:
     newTag: v1.0.0
   - name: adote-api
     newName: ghcr.io/seticdfgov/adote-uma-praca-api
-    newTag: v1.0.0
+    newTag: v1.1.0
 configMapGenerator:
   - name: adote-front-ambiente
     files:
