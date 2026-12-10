@@ -5,10 +5,12 @@ resources:
   - service.yaml
   - service-discovery.yaml
   - ingress.yaml
-# Tema de login do SGDP (tema-sgdp/login): a mesma tela de login do front. Vai num ConfigMap
-# montado em /opt/keycloak/themes/sgdp; o sufixo de hash no nome muda a cada alteração do tema,
-# o que reinicia o pod (o Keycloak guarda o tema em cache). Qual tema o realm usa é escolhido
-# por configurar-tema-login.sh.
+# Tema do SGDP (tema-sgdp): a tela de login (tema-sgdp/login, igual à do front) e o e-mail de
+# ação (tema-sgdp/email, "Defina sua senha"). Vai num ConfigMap montado em
+# /opt/keycloak/themes/sgdp; o StatefulSet remapeia cada chave para o subdiretório certo
+# (login/... e email/...) via items[].path. O sufixo de hash no nome muda a cada alteração do
+# tema, o que reinicia o pod (o Keycloak guarda o tema em cache). Qual tema o realm usa (login
+# e e-mail) é escolhido em Realm Settings → Themes (ou por configurar-tema-login.sh).
 configMapGenerator:
   - name: keycloak-tema-sgdp
     files:
@@ -20,3 +22,8 @@ configMapGenerator:
       - sgdp.js=tema-sgdp/login/resources/js/sgdp.js
       - marca-gdf.png=tema-sgdp/login/resources/img/marca-gdf.png
       - favicon.ico=tema-sgdp/login/resources/img/favicon.ico
+      # tema de e-mail (executeActions)
+      - email-theme.properties=tema-sgdp/email/theme.properties
+      - executeActions-html.ftl=tema-sgdp/email/html/executeActions.ftl
+      - executeActions-text.ftl=tema-sgdp/email/text/executeActions.ftl
+      - email-messages_pt_BR.properties=tema-sgdp/email/messages/messages_pt_BR.properties

@@ -129,3 +129,8 @@ spec:
               - { key: sgdp.js, path: login/resources/js/sgdp.js }
               - { key: marca-gdf.png, path: login/resources/img/marca-gdf.png }
               - { key: favicon.ico, path: login/resources/img/favicon.ico }
+              # tema de e-mail (executeActions)
+              - { key: email-theme.properties, path: email/theme.properties }
+              - { key: executeActions-html.ftl, path: email/html/executeActions.ftl }
+              - { key: executeActions-text.ftl, path: email/text/executeActions.ftl }
+              - { key: email-messages_pt_BR.properties, path: email/messages/messages_pt_BR.properties }
