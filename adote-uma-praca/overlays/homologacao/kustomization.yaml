@@ -8,7 +8,7 @@ resources:
 images:
   - name: adote-front
     newName: ghcr.io/seticdfgov/adote-uma-praca-front
-    newTag: sha-f7eb29a
+    newTag: sha-dcdf984
   - name: adote-api
     newName: ghcr.io/seticdfgov/adote-uma-praca-api
     newTag: sha-1136052
