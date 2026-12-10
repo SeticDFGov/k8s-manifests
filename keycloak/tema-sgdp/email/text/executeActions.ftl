@@ -9,6 +9,6 @@ ${link}
 Depois de definir a senha, você acessa o sistema em https://subgd.df.gov.br/
 
 Se não era esperado, basta ignorar este e-mail — sem clicar no link, nada é alterado.
-Suporte: SUPORTE@EXEMPLO.DF.GOV.BR
+Suporte: subgd@sgdi.df.gov.br
 
 SUBGD · Governo do Distrito Federal. Mensagem automática — por favor, não responda.

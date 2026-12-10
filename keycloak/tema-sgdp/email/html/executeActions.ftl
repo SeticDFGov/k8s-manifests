@@ -48,7 +48,7 @@
             alterado</strong> &mdash; ou falar com o suporte.
           </p>
           <p style="margin:0;font-size:13px;color:#6b7280;">
-            Suporte: <a href="mailto:SUPORTE@EXEMPLO.DF.GOV.BR" style="color:#1d4ed8;">SUPORTE@EXEMPLO.DF.GOV.BR</a>
+            Suporte: <a href="mailto:subgd@sgdi.df.gov.br" style="color:#1d4ed8;">subgd@sgdi.df.gov.br</a>
           </p>
         </td></tr>
         <!-- Rodapé -->
