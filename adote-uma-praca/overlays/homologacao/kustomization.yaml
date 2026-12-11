@@ -11,7 +11,7 @@ images:
     newTag: sha-359c0bc
   - name: adote-api
     newName: ghcr.io/seticdfgov/adote-uma-praca-api
-    newTag: sha-75fe9ba
+    newTag: sha-b250087
 configMapGenerator:
   - name: adote-front-ambiente
     files:
